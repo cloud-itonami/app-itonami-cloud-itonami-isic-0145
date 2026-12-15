@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0145
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.swinefarmoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0145")
+  (:iri-base "https://itonami.cloud/ns/swine-farm-operations#")
+
+  (class :swine-farm-operations/SwineHerdRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:swine-farm-operations/DomainGovernedArtifact])
+    (:primary-key :swine-farm-operations/herdRecordId)
+    (:required [:swine-farm-operations/herdRecordId :swine-farm-operations/facilityId :swine-farm-operations/populationCount :swine-farm-operations/breedMix :swine-farm-operations/lastUpdated :swine-farm-operations/farrowingEventId])
+    (:invariant "Advisor output must always be routed through the governor before any commit; no direct state mutation is permitted.")
+    (:meaning "Advisory layer that proposes operational actions based on herd data, farrowing metrics, and supply levels."))
+
+  (class :swine-farm-operations/FarrowingEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:swine-farm-operations/DomainGovernedArtifact])
+    (:primary-key :swine-farm-operations/farrowingEventId)
+    (:required [:swine-farm-operations/farrowingEventId :swine-farm-operations/sowId :swine-farm-operations/litterSize :swine-farm-operations/averageBirthWeightKg :swine-farm-operations/survivalRate :swine-farm-operations/eventTimestamp])
+    (:invariant "Every operation must pass through the governor; the governor enforces facility capacity limits and cost-threshold checks before approval.")
+    (:meaning "Governor-gated actor that validates, approves, escalates, or holds proposed operations against facility registration, cost thresholds, and c"))
+
+  (class :swine-farm-operations/VeterinaryAppointment
+    (:extends [:kotoba/Resource])
+    (:implements [:swine-farm-operations/DomainGovernedArtifact])
+    (:primary-key :swine-farm-operations/appointmentId)
+    (:required [:swine-farm-operations/appointmentId :swine-farm-operations/facilityId :swine-farm-operations/scheduledDate :swine-farm-operations/diagnosisCode :swine-farm-operations/treatmentAdministered :swine-farm-operations/followUpRequired])
+    (:invariant "An operation cannot reach commit state unless the phase gate has been explicitly passed; failed gates route to escalation or hold.")
+    (:meaning "Phase-gate checkpoint in the advise-govern-phase-gate-commit flow that determines whether an operation may proceed to commit or must be esca"))
+
+  (class :swine-farm-operations/SupplyProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:swine-farm-operations/DomainGovernedArtifact])
+    (:primary-key :swine-farm-operations/procurementId)
+    (:required [:swine-farm-operations/procurementId :swine-farm-operations/supplyCategory :swine-farm-operations/quantityOrdered :swine-farm-operations/unitCostYen :swine-farm-operations/governorApproved :swine-farm-operations/orderTimestamp :swine-farm-operations/decisionId])
+    (:invariant "Registry functions are side-effect-free and deterministic; they must not mutate any state and must return consistent results for identical i")
+    (:meaning "Pure-function registry providing facility registration lookups, cost-threshold validation, and closed-operation allowlist checks."))
+
+  (class :swine-farm-operations/FarmFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:swine-farm-operations/DomainGovernedArtifact])
+    (:primary-key :swine-farm-operations/facilityId)
+    (:required [:swine-farm-operations/facilityId :swine-farm-operations/facilityName :swine-farm-operations/capacityHead :swine-farm-operations/complianceStatus :swine-farm-operations/registeredAt :swine-farm-operations/herdRecordId :swine-farm-operations/appointmentId :swine-farm-operations/procurementId])
+    (:invariant "Facts must be derived from committed state only; uncommitted or pending operations must not influence fact extraction.")
+    (:meaning "Fact extraction layer that derives operational facts (herd counts, farrowing rates, supply levels) from raw store data."))
+
+  (class :swine-farm-operations/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:swine-farm-operations/DomainGovernedArtifact])
+    (:primary-key :swine-farm-operations/decisionId)
+    (:required [:swine-farm-operations/decisionId :swine-farm-operations/outcome :swine-farm-operations/rationale :swine-farm-operations/phaseGatePassed :swine-farm-operations/decidedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A decision record produced by the SwineFarmOperationsGovernor, capturing approve, escalate, or hold outcomes."))
+
+  (relation :swine-farm-operations/herdBelongsToFacility
+    (:from :swine-farm-operations/SwineHerdRecord)
+    (:to :swine-farm-operations/FarmFacility)
+    (:foreign-key :swine-farm-operations/herdRecordId))
+
+  (relation :swine-farm-operations/farrowingEventForHerd
+    (:from :swine-farm-operations/FarrowingEvent)
+    (:to :swine-farm-operations/SwineHerdRecord)
+    (:foreign-key :swine-farm-operations/farrowingEventId))
+
+  (relation :swine-farm-operations/appointmentAtFacility
+    (:from :swine-farm-operations/VeterinaryAppointment)
+    (:to :swine-farm-operations/FarmFacility)
+    (:foreign-key :swine-farm-operations/appointmentId))
+
+  (relation :swine-farm-operations/procurementForFacility
+    (:from :swine-farm-operations/SupplyProcurement)
+    (:to :swine-farm-operations/FarmFacility)
+    (:foreign-key :swine-farm-operations/procurementId))
+
+  (relation :swine-farm-operations/decisionGovernsProcurement
+    (:from :swine-farm-operations/GovernorDecision)
+    (:to :swine-farm-operations/SupplyProcurement)
+    (:foreign-key :swine-farm-operations/decisionId))
+
+  (action :swine-farm-operations/log-farrowing-event
+    (:target :swine-farm-operations/FarrowingEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new farrowing event for a sow within a herd, capturing litter size, birth weight, and survival metrics."))
+
+  (action :swine-farm-operations/schedule-vet-appointment
+    (:target :swine-farm-operations/VeterinaryAppointment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new veterinary appointment for a facility, setting the scheduled date and diagnosis context."))
+
+  (action :swine-farm-operations/submit-procurement-request
+    (:target :swine-farm-operations/SupplyProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a supply procurement request for governor review before approval."))
+
+  (action :swine-farm-operations/register-farm-facility
+    (:target :swine-farm-operations/FarmFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new swine farm facility with capacity and compliance parameters."))
+
+  (action :swine-farm-operations/record-governor-decision
+    (:target :swine-farm-operations/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor decision (approve, escalate, or hold) with rationale and phase-gate outcome."))
+
+)
