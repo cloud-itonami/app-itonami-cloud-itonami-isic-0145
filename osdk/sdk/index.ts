@@ -1,22 +1,16 @@
-export {
-  logFarrowingEvent,
-  recordGovernorDecision,
-  registerFarmFacility,
-  scheduleVetAppointment,
-  submitProcurementRequest,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FarmFacility,
-  FarrowingEvent,
-  GovernorDecision,
-  SupplyProcurement,
-  SwineHerdRecord,
-  VeterinaryAppointment,
+  RepositoryAnchor,
+  Isic0145ConceptNode,
+  Isic0145CrosswalkEdge,
+  Isic0145Receipt,
+  Isic0145SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

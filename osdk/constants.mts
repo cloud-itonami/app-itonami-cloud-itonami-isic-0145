@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-0145" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-014-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.swinefarmoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic0145" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic0145" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Swine Farm Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for ISIC Rev. 4 0145 swine/pig raising operations, covering herd records, farrowing, veterinary scheduling, supply procurement, and phase-gated decision flow." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/swine-farm-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-0145 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-0145: cloud-itonami-isic-0145" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic0145ToRepositoryAnchor",
+    "fromObject": "Isic0145SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic0145ToCanonicalParent",
+    "fromObject": "Isic0145SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-0145-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SwineHerdRecord": "herdRecordId",
-  "FarrowingEvent": "farrowingEventId",
-  "VeterinaryAppointment": "appointmentId",
-  "SupplyProcurement": "procurementId",
-  "FarmFacility": "facilityId",
-  "GovernorDecision": "decisionId"
+  "Isic0145SchemeEntry": "schemeEntryId",
+  "Isic0145ConceptNode": "conceptNodeId",
+  "Isic0145CrosswalkEdge": "crosswalkEdgeId",
+  "Isic0145Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-farrowing-event": {
-    "objectType": "FarrowingEvent",
-    "primaryKey": "farrowingEventId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic0145SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-vet-appointment": {
-    "objectType": "VeterinaryAppointment",
-    "primaryKey": "appointmentId"
+  "register-concept-node": {
+    "objectType": "Isic0145ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-procurement-request": {
-    "objectType": "SupplyProcurement",
-    "primaryKey": "procurementId"
-  },
-  "register-farm-facility": {
-    "objectType": "FarmFacility",
-    "primaryKey": "facilityId"
-  },
-  "record-governor-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic0145CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SwineHerdRecord } from './SwineHerdRecord.js';
-import type { VeterinaryAppointment } from './VeterinaryAppointment.js';
-import type { SupplyProcurement } from './SupplyProcurement.js';
+import type { Isic0145ConceptNode } from './Isic0145ConceptNode.js';
+import type { Isic0145Receipt } from './Isic0145Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,48 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FarmFacility {
+export namespace Isic0145SchemeEntry {
   export type PropertyKeys =
-    | 'appointmentId'
-    | 'capacityHead'
-    | 'complianceStatus'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityId'
-    | 'facilityName'
     | 'governanceStatus'
-    | 'herdRecordId'
-    | 'procurementId'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly facility: $SingleLinkAccessor<SwineHerdRecord>;
-    readonly facilityRef3: $SingleLinkAccessor<VeterinaryAppointment>;
-    readonly facilityRef4: $SingleLinkAccessor<SupplyProcurement>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic0145ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic0145Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppointmentId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly appointmentId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapacityHead'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityHead: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CodebookDigest'
      */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,39 +82,39 @@ export namespace FarmFacility {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityId'
-     */
-    readonly facilityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FacilityName'
-     */
-    readonly facilityName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HerdRecordId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly herdRecordId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcurementId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly procurementId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RevisionLabel'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeCode'
+     */
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,35 +130,35 @@ export namespace FarmFacility {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FarmFacility, FarmFacility.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0145SchemeEntry, Isic0145SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmFacility.Props = keyof FarmFacility.Props,
-  > = $Osdk.Instance<FarmFacility, OPTIONS, K>;
+    K extends keyof Isic0145SchemeEntry.Props = keyof Isic0145SchemeEntry.Props,
+  > = $Osdk.Instance<Isic0145SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmFacility.Props = keyof FarmFacility.Props,
+    K extends keyof Isic0145SchemeEntry.Props = keyof Isic0145SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FarmFacility extends $ObjectTypeDefinition {
+export interface Isic0145SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FarmFacility';
-  primaryKeyApiName: 'facilityId';
+  apiName: 'Isic0145SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FarmFacility.ObjectSet;
-    props: FarmFacility.Props;
-    linksType: FarmFacility.Links;
-    strictProps: FarmFacility.StrictProps;
-    requiredProps: 'facilityId';
-    apiName: 'FarmFacility';
-    description: 'A registered swine farm facility with operational parameters, capacity, and compliance status.';
-    displayName: 'Farm Facility';
+    objectSet: Isic0145SchemeEntry.ObjectSet;
+    props: Isic0145SchemeEntry.Props;
+    linksType: Isic0145SchemeEntry.Links;
+    strictProps: Isic0145SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic0145SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-0145).';
+    displayName: 'ISIC-0145 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,38 +166,39 @@ export interface FarmFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      facility: $ObjectMetadata.Link<SwineHerdRecord, false>;
-      facilityRef3: $ObjectMetadata.Link<VeterinaryAppointment, false>;
-      facilityRef4: $ObjectMetadata.Link<SupplyProcurement, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic0145ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic0145Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'facilityId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppointmentId'
+       *   display name: 'CanonicalParentScheme'
        */
-      appointmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapacityHead'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityHead: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CodebookDigest'
        */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +220,39 @@ export interface FarmFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityId'
-       */
-      facilityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FacilityName'
-       */
-      facilityName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HerdRecordId'
+       *   display name: 'OntologyVerificationState'
        */
-      herdRecordId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcurementId'
+       *   display name: 'RepositoryAnchorId'
        */
-      procurementId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RevisionLabel'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeCode'
+       */
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +266,21 @@ export interface FarmFacility extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FarmFacility';
+    rid: 'ri.Isic0145SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'facilityId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FarmFacility = {
+export const Isic0145SchemeEntry = {
   type: 'object',
-  apiName: 'FarmFacility',
+  apiName: 'Isic0145SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'facilityId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FarmFacility',
+    rid: 'ri.Isic0145SchemeEntry',
   },
-} satisfies FarmFacility & { internalDoNotUseMetadata: { rid: string } } as FarmFacility;
+} satisfies Isic0145SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic0145SchemeEntry;
