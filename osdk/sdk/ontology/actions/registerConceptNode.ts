@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerFarmFacility {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appointmentId: {
-      displayName: 'AppointmentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    capacityHead: {
-      displayName: 'CapacityHead';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,41 +53,41 @@ export namespace registerFarmFacility {
       nullable: false;
       type: 'string';
     };
-    facilityId: {
-      displayName: 'FacilityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    facilityName: {
-      displayName: 'FacilityName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    herdRecordId: {
-      displayName: 'HerdRecordId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    procurementId: {
-      displayName: 'ProcurementId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,14 +104,16 @@ export namespace registerFarmFacility {
   };
 
   /**
-   * Register a new swine farm facility with capacity and compliance parameters.
+   * Deterministically register a ISIC-0145 concept node from the official codebook.
    */
   export interface Params {
-    readonly appointmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly capacityHead: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly complianceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,17 +121,17 @@ export namespace registerFarmFacility {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly facilityName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly herdRecordId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly procurementId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace registerFarmFacility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new swine farm facility with capacity and compliance parameters.
+     * Deterministically register a ISIC-0145 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerFarmFacility.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerFarmFacility.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new swine farm facility with capacity and compliance parameters.
+ * Deterministically register a ISIC-0145 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [appointmentId]
- * @param {ActionParam.PrimitiveType<"integer">} capacityHead
- * @param {ActionParam.PrimitiveType<"string">} complianceStatus
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityId
- * @param {ActionParam.PrimitiveType<"string">} facilityName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [herdRecordId]
- * @param {ActionParam.PrimitiveType<"string">} [procurementId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerFarmFacility extends ActionDefinition<registerFarmFacility.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerFarmFacility';
-    description: 'Register a new swine farm facility with capacity and compliance parameters.';
-    displayName: 'Register Farm Facility';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0145 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      FarmFacility: {
+      Isic0145ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerFarmFacility.ParamsDefinition;
-    rid: 'ri.action.register-farm-facility';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-farm-facility';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: registerFarmFacility.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'registerFarmFacility';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'register-farm-facility';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerFarmFacility: registerFarmFacility = {
-  apiName: 'registerFarmFacility',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'register-farm-facility',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

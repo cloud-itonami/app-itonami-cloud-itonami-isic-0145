@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmFacility } from './FarmFacility.js';
-import type { FarrowingEvent } from './FarrowingEvent.js';
+import type { Isic0145ConceptNode } from './Isic0145ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SwineHerdRecord {
+export namespace Isic0145CrosswalkEdge {
   export type PropertyKeys =
-    | 'breedMix'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityId'
-    | 'farrowingEventId'
     | 'governanceStatus'
-    | 'herdRecordId'
-    | 'lastUpdated'
-    | 'populationCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly herdRecord: $SingleLinkAccessor<FarrowingEvent>;
-    readonly herdRecords: FarmFacility.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0145ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BreedMix'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly breedMix: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,39 +76,39 @@ export namespace SwineHerdRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityId'
-     */
-    readonly facilityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FarrowingEventId'
-     */
-    readonly farrowingEventId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HerdRecordId'
+     *   display name: 'MappingRelation'
      */
-    readonly herdRecordId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PopulationCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly populationCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SwineHerdRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SwineHerdRecord, SwineHerdRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0145CrosswalkEdge, Isic0145CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SwineHerdRecord.Props = keyof SwineHerdRecord.Props,
-  > = $Osdk.Instance<SwineHerdRecord, OPTIONS, K>;
+    K extends keyof Isic0145CrosswalkEdge.Props = keyof Isic0145CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0145CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SwineHerdRecord.Props = keyof SwineHerdRecord.Props,
+    K extends keyof Isic0145CrosswalkEdge.Props = keyof Isic0145CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SwineHerdRecord extends $ObjectTypeDefinition {
+export interface Isic0145CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SwineHerdRecord';
-  primaryKeyApiName: 'herdRecordId';
+  apiName: 'Isic0145CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SwineHerdRecord.ObjectSet;
-    props: SwineHerdRecord.Props;
-    linksType: SwineHerdRecord.Links;
-    strictProps: SwineHerdRecord.StrictProps;
-    requiredProps: 'herdRecordId';
-    apiName: 'SwineHerdRecord';
-    description: 'A logged record of a swine herd at a farm facility, including population counts, breed mix, and production metrics.';
-    displayName: 'Swine Herd Record';
+    objectSet: Isic0145CrosswalkEdge.ObjectSet;
+    props: Isic0145CrosswalkEdge.Props;
+    linksType: Isic0145CrosswalkEdge.Links;
+    strictProps: Isic0145CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0145CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0145 concepts to external registries.';
+    displayName: 'ISIC-0145 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,42 @@ export interface SwineHerdRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      herdRecord: $ObjectMetadata.Link<FarrowingEvent, false>;
-      herdRecords: $ObjectMetadata.Link<FarmFacility, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic0145ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'herdRecordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BreedMix'
+       *   display name: 'CanonicalTargetId'
        */
-      breedMix: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +211,39 @@ export interface SwineHerdRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityId'
-       */
-      facilityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FarrowingEventId'
-       */
-      farrowingEventId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HerdRecordId'
+       *   display name: 'MappingRelation'
        */
-      herdRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      populationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SwineHerdRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SwineHerdRecord';
+    rid: 'ri.Isic0145CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'herdRecordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SwineHerdRecord = {
+export const Isic0145CrosswalkEdge = {
   type: 'object',
-  apiName: 'SwineHerdRecord',
+  apiName: 'Isic0145CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'herdRecordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SwineHerdRecord',
+    rid: 'ri.Isic0145CrosswalkEdge',
   },
-} satisfies SwineHerdRecord & { internalDoNotUseMetadata: { rid: string } } as SwineHerdRecord;
+} satisfies Isic0145CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0145CrosswalkEdge;
